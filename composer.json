@@ -1,0 +1,38 @@
+{
+  "name": "roki-connect/roki-connect",
+  "description": "Official client for ROKI Connect, the Honduran payment gateway. Generated from its OpenAPI specification.",
+  "type": "library",
+  "license": "MIT",
+  "homepage": "https://connect.roki.la",
+  "keywords": [
+    "roki",
+    "roki-connect",
+    "payments",
+    "payment-gateway",
+    "honduras",
+    "hnl",
+    "lempira",
+    "checkout"
+  ],
+  "require": {
+    "php": ">=8.0",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "classmap": [
+      "RokiConnect.php"
+    ]
+  },
+  "authors": [
+    {
+      "name": "ROKI Technologies S.A. de C.V.",
+      "homepage": "https://connect.roki.la"
+    }
+  ],
+  "support": {
+    "docs": "https://connect.roki.la",
+    "email": "soporte@roki.la",
+    "source": "https://github.com/ROKImcp/roki-connect-php"
+  }
+}
