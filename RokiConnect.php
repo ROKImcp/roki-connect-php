@@ -5,8 +5,8 @@ declare(strict_types=1);
 /**
  * ROKI Connect - PHP client.
  *
- * Generated from openapi.yaml v3.0.1. Do not edit by hand: run sdk/generate.mjs.
- * Client version 3.0.1, build c67b632 - compare the build against yours before
+ * Generated from openapi.yaml v3.0.2. Do not edit by hand: run sdk/generate.mjs.
+ * Client version 3.0.2, build 16d51c1 - compare the build against yours before
  * deciding whether your copy is current. No dependencies beyond ext-curl and ext-json.
  *
  *   $roki = new RokiConnect(getenv('ROKI_SECRET_KEY'));
@@ -26,11 +26,11 @@ final class RokiConnect
      *
      * Plugins compare this against a minimum with version_compare(), which reads semver build
      * metadata as an unknown prerelease - lower than the bare version. A VERSION of
-     * '3.0.1+build.c67b632' makes version_compare('3.0.1+build.c67b632', '3.0.1', '>=') false, so the
+     * '3.0.2+build.16d51c1' makes version_compare('3.0.2+build.16d51c1', '3.0.2', '>=') false, so the
      * WooCommerce and GiveWP plugins told the merchant to update an SDK that was already current,
      * in an admin notice that never went away. The fingerprint goes in BUILD instead.
      */
-    public const VERSION = '3.0.1';
+    public const VERSION = '3.0.2';
 
     /**
      * Fingerprint of the contract, the alias map and the generator templates this file came out of.
@@ -39,10 +39,10 @@ final class RokiConnect
      * question - are these two copies the same file? Different BUILD, different file. It rides
      * along in the User-Agent, which is free text nobody sorts.
      */
-    public const BUILD = 'c67b632';
+    public const BUILD = '16d51c1';
 
     /** The openapi.yaml version this file was generated from. */
-    public const API_VERSION = '3.0.1';
+    public const API_VERSION = '3.0.2';
 
     private string $key;
     private string $base;
