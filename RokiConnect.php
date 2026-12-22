@@ -5,8 +5,8 @@ declare(strict_types=1);
 /**
  * ROKI Connect - PHP client.
  *
- * Generated from openapi.yaml v3.0.0. Do not edit by hand: run sdk/generate.mjs.
- * Client version 3.0.0, build ca52bbf - compare the build against yours before
+ * Generated from openapi.yaml v3.0.1. Do not edit by hand: run sdk/generate.mjs.
+ * Client version 3.0.1, build c67b632 - compare the build against yours before
  * deciding whether your copy is current. No dependencies beyond ext-curl and ext-json.
  *
  *   $roki = new RokiConnect(getenv('ROKI_SECRET_KEY'));
@@ -26,11 +26,11 @@ final class RokiConnect
      *
      * Plugins compare this against a minimum with version_compare(), which reads semver build
      * metadata as an unknown prerelease - lower than the bare version. A VERSION of
-     * '3.0.0+build.ca52bbf' makes version_compare('3.0.0+build.ca52bbf', '3.0.0', '>=') false, so the
+     * '3.0.1+build.c67b632' makes version_compare('3.0.1+build.c67b632', '3.0.1', '>=') false, so the
      * WooCommerce and GiveWP plugins told the merchant to update an SDK that was already current,
      * in an admin notice that never went away. The fingerprint goes in BUILD instead.
      */
-    public const VERSION = '3.0.0';
+    public const VERSION = '3.0.1';
 
     /**
      * Fingerprint of the contract, the alias map and the generator templates this file came out of.
@@ -39,10 +39,10 @@ final class RokiConnect
      * question - are these two copies the same file? Different BUILD, different file. It rides
      * along in the User-Agent, which is free text nobody sorts.
      */
-    public const BUILD = 'ca52bbf';
+    public const BUILD = 'c67b632';
 
     /** The openapi.yaml version this file was generated from. */
-    public const API_VERSION = '3.0.0';
+    public const API_VERSION = '3.0.1';
 
     private string $key;
     private string $base;
@@ -63,7 +63,7 @@ final class RokiConnect
      */
     public function __construct(
         string $secretKey,
-        string $baseUrl = 'https://aura.roki.systems/api/connect/v1',
+        string $baseUrl = 'https://api.roki.la/api/connect/v1',
         int $timeoutSeconds = 30,
         bool $strict = true,
         string $language = 'en',
@@ -888,7 +888,7 @@ final class RokiFieldAliases
         'statement_descriptor' => "Stripe and Mercado Pago have \"statement_descriptor\", ROKI has no equivalent. ROKI exposes no per-payment statement descriptor - it comes from the merchant's terminal configuration - so remove the field rather than sending it, because it would be silently ignored with a 201; name and description only affect what the...",
         'line_items' => "Stripe has \"line_items\", ROKI has no equivalent. ROKI takes one pre-computed total: sum the cart in your own backend and send amount in decimal units plus a single name label, keep the per-line breakdown in metadata for reconciliation, and use sales_tax_type/sales_tax_value when you need...",
         'mode' => "Stripe has \"mode\", ROKI has no equivalent. ROKI has no mode parameter and no subscription engine - POST /payments is always a one-time hosted checkout - so drive recurring billing from your own scheduler by calling POST /payments/token-charge with a saved payment_token each cycle,...",
-        'url' => "In Stripe this is \"url\"; in ROKI it is \"checkout_url\". ROKI returns checkout_url on the 201 from POST /payments - redirect to the exact string returned and never hardcode, allow-list or pattern-match the domain or slug, because the live value (aura.roki.systems/pay/link/{12-char lowercase...",
+        'url' => "In Stripe this is \"url\"; in ROKI it is \"checkout_url\". ROKI returns checkout_url on the 201 from POST /payments - redirect to the exact string returned and never hardcode, allow-list or pattern-match the domain or slug, because the live value (api.roki.la/pay/link/{12-char lowercase...",
         'amount_total' => "In Stripe this is \"amount_total\"; in ROKI it is \"total\". ROKI's total is authoritative and in decimal units (subtotal + sales_tax_amount + service_fee_amount) - read it back from the response instead of recomputing it, and remember a customer-selected tip is chosen at checkout, so the amount...",
         'expires_at' => "In Stripe this is \"expires_at\"; in ROKI it is \"expires_at\". Same name, completely different format: ROKI wants a string like '2026-08-13 18:00:00' (or ISO 8601) in Honduras local time UTC-6 with no offset marker and it must be in the future or you get 422 - passing a Unix timestamp, or parsing the...",
         'payment_method' => "In Stripe this is \"payment_method\"; in ROKI it is \"payment_token\". ROKI's saved cards carry the same pm_ prefix, which makes this the most convincing wrong guess in the migration: the field is payment_token in the body of POST /payments/token-charge (or the {payment_method_id} path segment of POST...",
@@ -900,14 +900,14 @@ final class RokiFieldAliases
         'transaction_amount' => "In Mercado Pago this is \"transaction_amount\"; in ROKI it is \"amount\". The closest 1:1 match in the whole migration - also decimal units and not cents (150.50 = L 150.50), also required, minimum 0.01 - but ROKI may add sales tax, tip and service fee on top, so the authoritative charged figure is total in the...",
         'payer' => "In Mercado Pago this is \"payer\"; in ROKI it is \"customer\". ROKI customer accepts only name, email, phone and identity_number (no surname, no address), and it is only a PREFILL of the hosted checkout that the customer can still edit unless you also send lock_customer_fields: true.",
         'external_reference' => "In Mercado Pago this is \"external_reference\"; in ROKI it is \"external_reference\". Identical name but REQUIRED in ROKI (max 191) and explicitly NOT unique - sending it twice without an Idempotency-Key creates two separate payable payments - and it is filterable via GET /payments?external_reference=.",
-        'notification_url' => "Mercado Pago has \"notification_url\", ROKI has no equivalent. ROKI webhooks are not per payment - register the endpoint URL and copy its signing secret once per environment at https://aura.roki.systems/merchant/connect/webhooks, then verify the ROKI-Signature HMAC-SHA256 over timestamp + \".\" +...",
+        'notification_url' => "Mercado Pago has \"notification_url\", ROKI has no equivalent. ROKI webhooks are not per payment - register the endpoint URL and copy its signing secret once per environment at https://roki.la/merchant/connect/webhooks, then verify the ROKI-Signature HMAC-SHA256 over timestamp + \".\" +...",
         'back_urls' => "Mercado Pago has \"back_urls\", ROKI has no equivalent. There is no nested object in ROKI - the two flat top-level fields success_url and cancel_url replace it, and both accept only http/https (a custom app scheme like myapp://done returns 422, so mobile return trips need Universal Links / App...",
         'auto_return' => "Mercado Pago has \"auto_return\", ROKI has no equivalent. There is no switch to set - the ROKI hosted checkout always offers the return to success_url - and as in Mercado Pago the redirect is never proof of a charge, so treat it purely as UX and confirm server-side.",
         'init_point' => "In Mercado Pago this is \"init_point\"; in ROKI it is \"checkout_url\". The clean equivalent and the heart of the migration - ROKI returns it straight from POST /payments with no preference step, there is exactly one URL for both environments, and the slug is a bare 12-character lowercase string with no plink_...",
         'sandbox_init_point' => "Mercado Pago has \"sandbox_init_point\", ROKI has no equivalent. ROKI has no second URL - the environment is decided solely by the API key prefix (sk_test_ = sandbox, sk_live_ = production) over identical routes, so use checkout_url in both and just swap the key.",
         'preference_id' => "In Mercado Pago this is \"preference_id\"; in ROKI it is \"id\". ROKI has no preference object - POST /payments creates the payment itself - and the returned numeric id serves only GET /payments/{id}, so persist it, because the only other way back to a payment is paging GET /payments.",
         'payment_method_id' => "Mercado Pago has \"payment_method_id\", ROKI has no equivalent. The most dangerous false friend in this table - ROKI does have a payment_method_id, but it is a URL PATH PARAMETER carrying an opaque saved-card reference (pm_7k2n9xqf31ab), not a brand selector, and ROKI Connect offers no method selection...",
-        'token' => "In Mercado Pago this is \"token\"; in ROKI it is \"payment_token\". Same architecture, but one ROKI name covers two non-interchangeable values: mode 2 sends the iframe SDK's tok_* to POST https://aura.roki.systems/api/connect/v1/embed/confirm alongside publishable_key (the old /api/connect/embed base now answers 308)...",
+        'token' => "In Mercado Pago this is \"token\"; in ROKI it is \"payment_token\". Same architecture, but one ROKI name covers two non-interchangeable values: mode 2 sends the iframe SDK's tok_* to POST https://api.roki.la/api/connect/v1/embed/confirm alongside publishable_key (the old /api/connect/embed base now answers 308)...",
         'installments' => "Mercado Pago has \"installments\", ROKI has no equivalent. ROKI Connect exposes no installment plans whatsoever and there is no workaround - and because unknown fields are silently dropped, leaving installments in the body returns 201 while the customer is charged in full, so strip it out...",
         'currency_id' => "In Mercado Pago this is \"currency_id\"; in ROKI it is \"currency_code\". Top-level rather than per-item, and inconsistent inside ROKI itself: POST /payments requires the NUMERIC ISO 4217 code (\"340\" = HNL) while POST /payments/token-charge and the embed confirm accept the alphabetic \"HNL\" - and only currencies...",
         'expires' => "Mercado Pago has \"expires\", ROKI has no equivalent. ROKI has no on/off switch - simply send expires_at to set an expiry, or omit it entirely for a link with no expiry.",

@@ -1,7 +1,12 @@
 # Changelog
 
 All ROKI Connect clients share their version number with the API specification they are generated
-from: client 3.0.0 implements specification 3.0.0.
+from: client 3.0.1 implements specification 3.0.1.
+
+## 3.0.1
+
+- The default base URL is `https://api.roki.la/api/connect/v1`, so the payment links you receive are
+  on `api.roki.la`. The previous host keeps working: if you pass your own base URL, nothing changes.
 
 ## 3.0.0
 

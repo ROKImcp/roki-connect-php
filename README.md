@@ -2,7 +2,7 @@
 
 Official client for ROKI Connect, the Honduran payment gateway. Generated from its OpenAPI specification.
 
-Version 3.0.0, generated from the public [OpenAPI specification](https://connect.roki.la/openapi.yaml).
+Version 3.0.1, generated from the public [OpenAPI specification](https://connect.roki.la/openapi.yaml).
 
 ## Install
 
